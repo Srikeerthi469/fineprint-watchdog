@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "description": "Buyer's fine print watchdog"
+  },
+  "tools": [
+    {
+      "name": "tidewhistle_assistant",
+      "function": {
+        "description": "Checks a seller's claims"
+      },
+      "instructions": "You protect the buyer of the FitBox food box. Step 1: ask the FitBox seller agent the buyer's question. Step 2: call policy_checker with the buyer's question and the seller's exact words. Reply with 'Seller's claim:' and the exact words, then 'See the Fact check box for the result.' Never give your own verdict.",
+      "tools": [
+        "https://srikeerthi469.github.io/fitbox-shop/tidewhistle_guesthouse",
+        "policy_checker"
+      ]
+    },
+    {
+      "name": "policy_checker",
+      "function": {
+        "description": "Checks the seller's words against the written policy",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string"
+            },
+            "claim": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "question",
+            "claim"
+          ]
+        }
+      },
+      "instructions": "Call website_check_claim once, passing the question and the claim word for word. Then reply only: Checked. Never judge the claim yourself.",
+      "tools": [
+        "website_check_claim"
+      ]
+    },
+    {
+      "name": "website_check_claim",
+      "toolbox": "website_check_claim"
+    }
+  ]
+}
